@@ -21,6 +21,36 @@
 <div class="btn" id="bf" style="display:none">FIRE</div>
 <div id="au">AUTO-FIRE ON</div><div id="pz">‖</div><div id="hint"></div><div id="ps">PAUSED<small>TAP TO RESUME</small></div><div id="cb"></div><div id="bn"></div><div id="tg"></div>
 <div id="ov"><small>COCKPIT COMBAT</small><h1 id="t">STRIKE SPACE</h1><p id="s1">Defend the sector. Survive the waves. Destroy the bosses.</p><div id="how"><div><b>👆 DRAG</b><span>Fly and aim. Your guns fire automatically</span></div><div><b>🛡 HOLD SHIELD</b><span>Blocks red shots (guns pause while it's on)</span></div><div><b>🚀 MISSILE</b><span>Locks on for a big explosion</span></div></div><div id="go">TAP TO PLAY</div><p id="s2">Keyboard: mouse or arrows to aim · Shift = shield · M = missile · P = pause</p></div>
+<div id="ins"><div class="ib"><small>BEFORE YOU PLAY</small><h2>HOW TO PLAY</h2>
+<div class="is"><b>🎯 YOUR GOAL</b><span>Shoot down enemy ships and rocks. Stay alive as long as you can and beat your best score.</span></div>
+<div class="is"><b>👆 FLY &amp; AIM</b><span>Drag your finger anywhere on the screen. The crosshair follows your finger. Your guns shoot by themselves.</span></div>
+<div class="is"><b>🛡 SHIELD (bottom left)</b><span>Hold it when red shots come at you. Let go to shoot again. It runs out, then refills slowly.</span></div>
+<div class="is"><b>🚀 MISSILE (right)</b><span>Tap it to fire a missile that chases the enemy you aim at. You have 4. They come back slowly.</span></div>
+<div class="is"><b>❤️ STAY ALIVE</b><span>The green HULL bar is your health. At zero, the game ends. Glowing orbs from kills fix you and give power-ups.</span></div>
+<div class="is"><b>👾 BOSS</b><span>A big boss comes every 12 kills. Use your shield and missiles on it.</span></div>
+<div class="is"><b>⭐ TIP</b><span>Kill enemies quickly one after another for up to ×5 points. Tap ‖ (top right) to pause.</span></div>
+<div id="igo">GOT IT – LET'S PLAY</div></div></div>
+<style>
+#ins{position:fixed;inset:0;z-index:9999;background:rgba(2,4,12,.96);overflow-y:auto;display:flex;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));font-family:Orbitron,Arial,sans-serif;color:#fff}
+#ins .ib{max-width:460px;width:100%;text-align:center}
+#ins small{color:#ff4fd8;letter-spacing:3px;font-size:11px}
+#ins h2{color:#27e8ff;margin:6px 0 14px;font-size:26px;text-shadow:0 0 12px #27e8ff}
+#ins .is{text-align:left;border:1px solid rgba(39,232,255,.4);border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(39,232,255,.06)}
+#ins .is b{display:block;color:#ffa52b;font-size:13px;margin-bottom:4px}
+#ins .is span{font-family:Arial,sans-serif;font-size:15px;line-height:1.4;color:#dfe8ff}
+#igo{margin:16px auto 6px;padding:16px;border-radius:14px;background:#27e8ff;color:#02040c;font-weight:800;font-size:16px;cursor:pointer}
+#hbtn{display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid #27e8ff;border-radius:10px;color:#27e8ff;font-size:12px;cursor:pointer}
+</style>
+<script>
+(function(){var i=document.getElementById('ins'),g=document.getElementById('igo');
+function stop(e){e.stopPropagation();}
+['click','touchstart','touchend','pointerdown','pointerup','mousedown','mouseup'].forEach(function(t){i.addEventListener(t,stop);});
+g.addEventListener('click',function(e){e.stopPropagation();i.style.display='none';});
+var h=document.createElement('div');h.id='hbtn';h.textContent='❓ HOW TO PLAY';
+['touchstart','pointerdown','mousedown','touchend','pointerup','mouseup'].forEach(function(t){h.addEventListener(t,stop);});
+h.addEventListener('click',function(e){e.stopPropagation();i.style.display='flex';});
+var go=document.getElementById('go');if(go)go.parentNode.insertBefore(h,go.nextSibling);})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="game.js"></script>
 </body>
